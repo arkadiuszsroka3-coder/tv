@@ -1,0 +1,10 @@
+{
+  "ekrany": [
+    {
+      "nazwa": "Mapa vendingów",
+      "adres": "/quattro-mapa/mapa.html",
+      "sekundy": 20,
+      "gotowy": "#mapa:not([hidden]), #log:not([hidden])"
+    }
+  ]
+}
