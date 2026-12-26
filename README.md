@@ -1,8 +1,14 @@
 # tv
 
-Jedna strona na telewizor w pracy. Pokazuje na zmianę ekrany z osobnych projektów. Sama niczego nie liczy, nie ma bazy ani danych: tylko przełącza strony z listy `ekrany.json`.
+Jedna strona na telewizor w pracy. Pokazuje na zmianę ekrany z osobnych projektów. Sama niczego nie liczy i nie zawiera danych: przełącza strony z listy `ekrany.json`.
 
 Adres: https://arkadiuszsroka3-coder.github.io/tv/
+
+## Pliki
+
+- `index.html`, `tv.js` – przełączanie ekranów.
+- `ekrany.json` – lista ekranów.
+- `mapa.html`, `mapa-tv.js` – ekran z mapą vendingów: konto i logowanie telewizora oraz oszczędny tryb. Samo rysowanie, muzyka, radio i ogłoszenia są brane z repozytorium `quattro-mapa` (zawsze aktualna wersja), więc wygląd mapy zmienia się tam. Telewizor pokazuje tylko gotowy plan (na 10 dni) i sam niczego nie liczy.
 
 ## Lista ekranów (`ekrany.json`)
 
@@ -26,7 +32,7 @@ Przy jednym ekranie nic się nie przełącza. Zmianę listy telewizor bierze sam
 
 - Wszystkie strony są wczytane cały czas, więc dźwięk z ukrytej strony gra dalej.
 - Strona, która nie działa, jest pomijana i co jakiś czas wczytywana ponownie.
-- Po zmianie `tv.js` podnieść `?v=` w `index.html`; telewizor odświeży się sam.
+- Po zmianie `tv.js` podnieść `?v=` w `index.html`, a po zmianie `mapa-tv.js` – w `mapa.html`; telewizor odświeży się sam.
 
 ## Komputer przy telewizorze
 

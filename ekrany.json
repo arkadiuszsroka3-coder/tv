@@ -2,7 +2,7 @@
   "ekrany": [
     {
       "nazwa": "Mapa vendingów",
-      "adres": "/quattro-mapa/mapa.html",
+      "adres": "/tv/mapa.html",
       "sekundy": 20,
       "gotowy": "#mapa:not([hidden]), #log:not([hidden])"
     }
