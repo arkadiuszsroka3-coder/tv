@@ -1,9 +1,13 @@
-<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Próba stacji</title></head><body><h1>Próba stacji</h1><ul id="l"></ul><script>
-const U=`https://zt01.cdn.eurozet.pl/zet-net.mp3
-https://zt.cdn.eurozet.pl/zet-net.mp3
-https://zet.cdn.eurozet.pl/zet-net.mp3
-https://zet01.cdn.eurozet.pl/zet-net.mp3
-https://zet-net-01.cdn.eurozet.pl:8400/
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Próba stacji</title></head><body><h1>Próba stacji</h1><button id="b">Start</button><ul id="l"></ul><script>
+const U=`https://r.dcs.redcdn.pl/sc/o2/Eurozet/live/audio.livx
+https://r.dcs.redcdn.pl/sc/o2/Eurozet/live/audio.livx?audioId=5
+https://zt02.cdn.eurozet.pl/zet-net.mp3
+https://zt02.cdn.eurozet.pl/ZETLOV.mp3
+https://zt02.cdn.eurozet.pl/ZETPL1.mp3
+https://zt02.cdn.eurozet.pl/zet-tun.mp3
+https://zt01.cdn.eurozet.pl/zet-tun.mp3
+https://zt.cdn.eurozet.pl/zet-tun.mp3
+https://ch.cdn.eurozet.pl/chi-net.mp3
 https://rs6-krk2.rmfstream.pl/rmf_maxxx
 https://rs9-krk2.rmfstream.pl/rmf_maxxx
 https://rs101-krk.rmfstream.pl/rmf_maxxx
@@ -11,11 +15,8 @@ https://rs9-krk2-cyfronet.rmfstream.pl/RMFMAXXX48
 https://rs6-krk2.rmfstream.pl/rmf_polskie_przeboje
 https://rs9-krk2.rmfstream.pl/rmf_polskie_przeboje
 https://rs101-krk.rmfstream.pl/rmf_polskie_przeboje
-https://rs6-krk2.rmfstream.pl/rmf_najwieksze_polskie_przeboje
-https://rs6-krk2.rmfstream.pl/rmf_prl
 https://waw.ic.smcdn.pl/3990-1.mp3
 https://ic1.smcdn.pl/3990-1.mp3
-https://ic2.smcdn.pl/3990-1.mp3
-https://radiostream.pl/tuba140-1.mp3`.split('\n');
-for(const u of U){const li=document.createElement('li');li.textContent=u+' … ';document.getElementById('l').append(li);const a=new Audio();a.muted=true;let k=0;const p=(t)=>{if(!k){k=1;li.textContent=u+' => '+t;}};a.onerror=()=>p('BŁĄD '+(a.error&&a.error.message));a.ontimeupdate=()=>{if(a.currentTime>2)p('GRA');};a.src=u;a.play().catch(e=>{if(e.name!=='AbortError')setTimeout(()=>p(e.name),500)});setTimeout(()=>p('cisza po 20 s, stan '+a.readyState),20000);}
+https://ic2.smcdn.pl/3990-1.mp3`.split('\n');
+document.getElementById('b').onclick=()=>{for(const u of U){const li=document.createElement('li');li.textContent=u+' … ';document.getElementById('l').append(li);const a=new Audio();a.volume=.05;let k=0;const p=(t)=>{if(!k){k=1;li.textContent=u+' => '+t;}};a.onerror=()=>p('BŁĄD '+(a.error&&a.error.message));a.ontimeupdate=()=>{if(a.currentTime>2)p('GRA');};a.src=u;a.play().catch(e=>{if(e.name!=='AbortError')setTimeout(()=>p(e.name),500)});setTimeout(()=>p('cisza po 20 s, stan '+a.readyState+' czas '+a.currentTime),20000);}}
 </script></body></html>
